@@ -1,49 +1,107 @@
-import React from 'react';
-import Link from 'next/link';
-import { Zap } from 'lucide-react';
-import styles from '../home/HomeSections.module.css';
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/data/site";
+import { BrandMark } from "./BrandMark";
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className={styles.footer}>
-      <div className="container">
-        <div className={styles.footerGrid}>
-          <div>
-            <Link href="/" className="mb-md" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '1.25rem', fontWeight: 700, fontFamily: 'var(--font-display)', textTransform: 'uppercase' }}>
-              <Zap size={24} color="var(--brand-energy)" fill="currentColor" />
-              <span>Malnad <span style={{ color: 'var(--brand-energy)' }}>Electricals</span></span>
-            </Link>
-            <p className="text-body mt-4">
-              Premium engineering and craftsmanship for your home. We handle the systems that keep your life moving.
+    <footer className="bg-[#111315] text-[#F6F5F0]">
+      {/* Row 1: Architectural Closing Action Band */}
+      <div className="border-b border-white/12">
+        <div className="site-wrap flex flex-col items-start justify-between gap-6 py-16 lg:flex-row lg:items-end lg:py-20">
+          <div className="max-w-2xl">
+            <p className="caption-mono mb-3 text-[#E57B2E]">
+              GARTHIKERE &middot; THIRTHAHALLI
             </p>
+            <h2 className="heading-3 text-[#F6F5F0]">
+              Plan electrical, solar, borewell, or plumbing work with one local engineering crew.
+            </h2>
           </div>
-          
-          <div>
-            <h4 className="text-heading-2 mb-md" style={{ fontSize: '1.125rem' }}>Services</h4>
-            <Link href="/services/electrical" className={styles.footerLink}>Electrical Wiring</Link>
-            <Link href="/services/solar" className={styles.footerLink}>Solar Installation</Link>
-            <Link href="/services/motor-borewell" className={styles.footerLink}>Borewell Motors</Link>
-            <Link href="/services/plumbing" className={styles.footerLink}>Plumbing</Link>
-          </div>
+          <Link href={siteConfig.primaryAction.href} className="btn-dark shrink-0">
+            <span>{siteConfig.primaryAction.label}</span>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
 
-          <div>
-            <h4 className="text-heading-2 mb-md" style={{ fontSize: '1.125rem' }}>Company</h4>
-            <Link href="/about" className={styles.footerLink}>About Us</Link>
-            <Link href="/our-work" className={styles.footerLink}>Our Work</Link>
-            <Link href="/reviews" className={styles.footerLink}>Reviews</Link>
-            <Link href="/service-areas" className={styles.footerLink}>Service Areas</Link>
-          </div>
-
-          <div>
-            <h4 className="text-heading-2 mb-md" style={{ fontSize: '1.125rem' }}>Contact</h4>
-            <p className="text-body mb-sm">Garthikere, Thirthahalli<br />Karnataka, India</p>
-            <Link href="tel:+910000000000" className={styles.footerLink}>+91 00000 00000</Link>
-            <Link href="/contact" className="btn btn-primary" style={{ marginTop: '16px' }}>Get in Touch</Link>
-          </div>
+      {/* Row 2: Directory Columns */}
+      <div className="site-wrap grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+        <div className="lg:col-span-4">
+          <Link href="/" className="inline-flex min-h-[44px] items-center">
+            <BrandMark inverse />
+          </Link>
+          <p className="body-small mt-4 max-w-sm text-[#B4B8BF]">
+            {siteConfig.tagline} Built and maintained by a dedicated seven member team based in Garthikere.
+          </p>
         </div>
 
-        <div className={styles.footerBottom}>
-          <p>&copy; {new Date().getFullYear()} Malnad Electricals. All rights reserved.</p>
+        <div className="lg:col-span-3">
+          <h3 className="caption-mono mb-4 text-[#8A909B]">DISCIPLINES</h3>
+          <ul className="space-y-2.5">
+            {siteConfig.navigation.services.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-[36px] items-center text-sm text-[#C2C6CE] transition-colors duration-150 hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <h3 className="caption-mono mb-4 text-[#8A909B]">PRACTICE</h3>
+          <ul className="space-y-2.5">
+            {siteConfig.navigation.company.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-[36px] items-center text-sm text-[#C2C6CE] transition-colors duration-150 hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-3">
+          <h3 className="caption-mono mb-4 text-[#8A909B]">DISPATCH BASE</h3>
+          <address className="not-italic text-sm leading-relaxed text-[#C2C6CE]">
+            {siteConfig.location.base}, {siteConfig.location.taluk}
+            <br />
+            {siteConfig.location.district}, {siteConfig.location.state}
+          </address>
+          {siteConfig.contact.phoneDisplay && siteConfig.contact.phoneHref ? (
+            <a
+              href={siteConfig.contact.phoneHref}
+              className="mt-3 inline-flex min-h-[36px] items-center font-mono text-sm text-[#E57B2E] hover:underline"
+            >
+              {siteConfig.contact.phoneDisplay}
+            </a>
+          ) : (
+            <Link
+              href="/contact"
+              className="mt-3 inline-flex min-h-[36px] items-center text-sm font-medium text-[#E57B2E] hover:underline"
+            >
+              Request site inspection
+            </Link>
+          )}
+        </div>
+      </div>
+
+      {/* Row 3: Legal Bar (with safe-area padding for mobile bottom bar) */}
+      <div className="border-t border-white/10 pb-20 md:pb-0">
+        <div className="site-wrap flex flex-col justify-between gap-3 py-6 text-xs text-[#8A909B] sm:flex-row sm:items-center">
+          <p>
+            &copy; {currentYear} {siteConfig.brandName}. Garthikere, Thirthahalli.
+          </p>
+          <p>Electrical, Solar, Borewell Motor &amp; Residential Plumbing Engineering</p>
         </div>
       </div>
     </footer>

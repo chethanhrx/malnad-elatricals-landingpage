@@ -1,77 +1,85 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Metadata } from "next";
+import { siteConfig } from "@/data/site";
+import EnquiryForm from "@/components/contact/EnquiryForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Malnad Electricals",
-  description: "Get in touch with Malnad Electricals for electrical, solar, motor, and plumbing services in Garthikere, Thirthahalli.",
+  title: "Book Site Visit",
+  description:
+    "Schedule an electrical, solar, borewell motor, or plumbing inspection in Garthikere and Thirthahalli.",
 };
 
 export default function ContactPage() {
   return (
-    <main className="pt-24 pb-16 min-h-screen bg-primary">
-      <div className="container" style={{ paddingTop: "100px" }}>
-        
-        <div className="mb-4xl text-center">
-          <h1 className="text-display-1 mb-md">GET SERVICE</h1>
-          <p className="text-body-large mx-auto" style={{ maxWidth: '800px' }}>
-            Whether you need an urgent motor repair, a comprehensive electrical wiring quote, or a solar consultation, our team is ready to assist.
-          </p>
-        </div>
+    <main className="bg-[#F6F5F0] pt-24 pb-20 lg:pt-32 lg:pb-28">
+      <div className="site-wrap">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Left Dispatch Base Info */}
+          <div className="lg:col-span-5">
+            <p className="caption-mono mb-3 text-[#C25912]">GARTHIKERE DISPATCH</p>
+            <h1 className="heading-1 text-[#111315]">
+              Schedule an on site assessment.
+            </h1>
+            <p className="body-large mt-4 text-[#434850]">
+              Share whether you need house wiring, a rooftop solar check, borewell pump lifting, or plumbing work in Garthikere or Thirthahalli.
+            </p>
 
-        <div className="grid-2" style={{ gap: 'var(--spacing-4xl)' }}>
-          <div>
-            <h2 className="text-heading-1 mb-xl">Contact Information</h2>
-            
-            <div style={{ marginBottom: 'var(--spacing-xl)' }}>
-              <div style={{ color: 'var(--brand-energy)', fontWeight: 600, fontSize: '0.875rem', textTransform: 'uppercase', marginBottom: '8px' }}>Phone</div>
-              <a href="tel:+910000000000" className="text-heading-2 hover:text-brand-energy transition" style={{ display: 'block', color: 'var(--text-primary)' }}>+91 00000 00000</a>
-            </div>
-            
-            <div style={{ marginBottom: 'var(--spacing-xl)' }}>
-              <div style={{ color: 'var(--brand-energy)', fontWeight: 600, fontSize: '0.875rem', textTransform: 'uppercase', marginBottom: '8px' }}>WhatsApp</div>
-              <a href="https://wa.me/910000000000" className="text-heading-2" style={{ display: 'block', color: 'var(--text-primary)' }}>Message Us</a>
-            </div>
-            
-            <div style={{ marginBottom: 'var(--spacing-xl)' }}>
-              <div style={{ color: 'var(--brand-energy)', fontWeight: 600, fontSize: '0.875rem', textTransform: 'uppercase', marginBottom: '8px' }}>Office / Base</div>
-              <p className="text-heading-2 text-primary">
-                Garthikere,<br />
-                Thirthahalli, Karnataka<br />
-                India
-              </p>
+            <dl className="mt-8 divide-y divide-black/10 border-y border-black/10">
+              <div className="py-4">
+                <dt className="caption-mono text-[#5D636D]">BASE LOCATION</dt>
+                <dd className="mt-1 text-base font-semibold text-[#111315]">
+                  {siteConfig.location.base}, {siteConfig.location.taluk}
+                </dd>
+                <dd className="text-sm text-[#434850]">
+                  {siteConfig.location.district}, {siteConfig.location.state}
+                </dd>
+              </div>
+
+              <div className="py-4">
+                <dt className="caption-mono text-[#5D636D]">SERVICE CORRIDOR</dt>
+                <dd className="mt-1 text-sm text-[#434850]">
+                  {siteConfig.location.serviceScope}
+                </dd>
+              </div>
+
+              {siteConfig.contact.phoneDisplay && siteConfig.contact.phoneHref && (
+                <div className="py-4">
+                  <dt className="caption-mono text-[#5D636D]">DIRECT LINE</dt>
+                  <dd className="mt-1">
+                    <a
+                      href={siteConfig.contact.phoneHref}
+                      className="font-mono text-base font-semibold text-[#C25912] hover:underline"
+                    >
+                      {siteConfig.contact.phoneDisplay}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+
+            <div className="mt-8 rounded-[12px] border border-black/10 bg-[#ECEAE3] p-5">
+              <p className="caption-mono text-[#5D636D]">WHAT HAPPENS NEXT</p>
+              <ol className="mt-3 space-y-2 text-sm text-[#434850]">
+                <li>1. Confirm your site location and fault or blueprint scope.</li>
+                <li>2. Inspect existing panels, borewell depth, or water headers in person.</li>
+                <li>3. Agree on rated hardware materials and execution schedule.</li>
+              </ol>
             </div>
           </div>
-          
-          <div style={{ backgroundColor: 'var(--bg-secondary)', padding: 'var(--spacing-2xl)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)' }}>
-            <h2 className="text-heading-2 mb-lg">Send an Enquiry</h2>
-            <form style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-md)' }}>
-              <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Name</label>
-                <input type="text" style={{ width: '100%', padding: '12px', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-focus)', borderRadius: 'var(--radius-sm)', color: '#fff' }} placeholder="Your Name" />
-              </div>
-              <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Phone / WhatsApp</label>
-                <input type="tel" style={{ width: '100%', padding: '12px', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-focus)', borderRadius: 'var(--radius-sm)', color: '#fff' }} placeholder="Your Number" />
-              </div>
-              <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Service Required</label>
-                <select style={{ width: '100%', padding: '12px', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-focus)', borderRadius: 'var(--radius-sm)', color: '#fff' }}>
-                  <option>Electrical</option>
-                  <option>Solar</option>
-                  <option>Motor & Borewell</option>
-                  <option>Plumbing</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Details</label>
-                <textarea rows={4} style={{ width: '100%', padding: '12px', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-focus)', borderRadius: 'var(--radius-sm)', color: '#fff' }} placeholder="How can we help?"></textarea>
-              </div>
-              <button type="button" className="btn btn-primary" style={{ marginTop: '16px' }}>Submit Request</button>
-            </form>
+
+          {/* Right Form Column */}
+          <div className="lg:col-span-7">
+            <Suspense
+              fallback={
+                <div className="rounded-[14px] border border-black/12 bg-white p-8 font-mono text-sm text-[#5D636D]">
+                  Loading enquiry form...
+                </div>
+              }
+            >
+              <EnquiryForm />
+            </Suspense>
           </div>
         </div>
-
       </div>
     </main>
   );

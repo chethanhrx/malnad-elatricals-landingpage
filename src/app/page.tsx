@@ -1,15 +1,17 @@
 import HeroSection from "@/components/home/HeroSection";
-import IntroSection from "@/components/home/IntroSection";
-import ServicesOverview from "@/components/home/ServicesOverview";
-import WhyUsSection from "@/components/home/WhyUsSection";
+import DisciplinesSection from "@/components/home/DisciplinesSection";
+import TaglineRevealSection from "@/components/home/TaglineRevealSection";
+import EngineeringStandardsBand from "@/components/home/EngineeringStandardsBand";
+import FeaturedWorkSection from "@/components/home/FeaturedWorkSection";
 
 export default function Home() {
   return (
     <main>
       <HeroSection />
-      <IntroSection />
-      <ServicesOverview />
-      <WhyUsSection />
+      <DisciplinesSection />
+      <TaglineRevealSection />
+      <EngineeringStandardsBand />
+      <FeaturedWorkSection />
     </main>
   );
 }

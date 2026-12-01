@@ -1,37 +1,104 @@
 import React from "react";
+import Link from "next/link";
 import { Metadata } from "next";
+import { ArrowRight, MapPin } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Service Areas | Malnad Electricals",
-  description: "Providing premium electrical, solar, and plumbing services in Garthikere, Thirthahalli, and surrounding Malnad regions.",
+  title: "Service Areas",
+  description:
+    "Electrical, solar, borewell motor, and plumbing services across Garthikere, Thirthahalli, Agumbe, and surrounding Malnad regions.",
 };
+
+const regionalConditions = [
+  {
+    factor: "Heavy monsoon moisture",
+    engineering:
+      "Weatherproof junction seals, 30mA RCCB protection on outdoor circuits, and flashed roof solar mounts.",
+  },
+  {
+    factor: "Voltage fluctuations",
+    engineering:
+      "Properly sized copper feeders, phase preventers, and calibrated thermal overload relays on borewell starters.",
+  },
+  {
+    factor: "Valley lightning surges",
+    engineering:
+      "Dedicated DC and AC surge protection devices tied to hydrated chemical earthing pits.",
+  },
+];
 
 export default function ServiceAreasPage() {
   return (
-    <main className="pt-24 pb-16 min-h-screen bg-primary">
-      <div className="container" style={{ paddingTop: "100px" }}>
-        
-        <div className="mb-4xl text-center">
-          <h1 className="text-display-1 mb-md">WHERE WE WORK</h1>
-          <p className="text-body-large mx-auto" style={{ maxWidth: '800px' }}>
-            Rooted in Garthikere, we proudly serve the broader Thirthahalli region with rapid response times and local expertise.
+    <main className="bg-[#F6F5F0] pt-24 pb-20 lg:pt-32 lg:pb-28">
+      <div className="site-wrap">
+        <div className="max-w-3xl pb-12">
+          <p className="caption-mono mb-3 text-[#C25912]">DISPATCH TERRITORY</p>
+          <h1 className="heading-1 text-[#111315]">
+            Serving Garthikere, Thirthahalli, and neighbouring Malnad estates.
+          </h1>
+          <p className="body-large mt-4 text-[#434850]">
+            Our crew dispatches directly from Garthikere with calibrated test gear, submersible rigging tools, and spare switchgear for residential and farm infrastructure.
           </p>
         </div>
 
-        <div className="grid-2">
-          <div style={{ padding: 'var(--spacing-2xl)', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)' }}>
-            <div style={{ display: 'inline-block', padding: 'var(--spacing-xs) var(--spacing-sm)', backgroundColor: 'var(--brand-energy)', color: '#000', fontSize: '0.75rem', fontWeight: 700, borderRadius: 'var(--radius-sm)', marginBottom: 'var(--spacing-md)' }}>PRIMARY BASE</div>
-            <h2 className="text-display-2 mb-sm">Garthikere</h2>
-            <p className="text-body-large mb-md">Our headquarters and immediate service zone. We can deploy our team rapidly for emergencies in this area.</p>
-          </div>
-          
-          <div style={{ padding: 'var(--spacing-2xl)', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)' }}>
-            <div style={{ display: 'inline-block', padding: 'var(--spacing-xs) var(--spacing-sm)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', border: '1px solid var(--border-focus)', fontSize: '0.75rem', fontWeight: 700, borderRadius: 'var(--radius-sm)', marginBottom: 'var(--spacing-md)' }}>REGIONAL AREA</div>
-            <h2 className="text-display-2 mb-sm">Thirthahalli</h2>
-            <p className="text-body-large mb-md">We extend our full suite of electrical, solar, motor, and plumbing services throughout the Thirthahalli taluk.</p>
-          </div>
+        {/* Service Town Cards */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {siteConfig.serviceTowns.map((town, index) => (
+            <div
+              key={town.name}
+              className="flex flex-col justify-between rounded-[14px] border border-black/10 bg-white p-6 sm:p-8"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#C25912]">
+                    <MapPin size={14} aria-hidden="true" />
+                    <span>{town.zone.toUpperCase()}</span>
+                  </span>
+                  <span className="caption-mono text-[#5D636D]">
+                    ZONE {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h2 className="heading-4 mt-3 text-[#111315]">{town.name}</h2>
+                <p className="body-base mt-2 text-[#434850]">{town.focus}</p>
+              </div>
+
+              <div className="mt-6 border-t border-black/8 pt-4">
+                <Link
+                  href={`/contact?area=${encodeURIComponent(town.name)}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111315] hover:text-[#C25912]"
+                >
+                  <span>Schedule visit in {town.name}</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
 
+        {/* Local Climate Engineering Table */}
+        <div className="mt-16 rounded-[14px] border border-black/12 bg-[#ECEAE3] p-6 sm:p-10">
+          <div className="max-w-2xl">
+            <p className="caption-mono mb-2 text-[#5D636D]">MALNAD FIELD REALITIES</p>
+            <h2 className="heading-3 text-[#111315]">
+              Built specifically for Western Ghats terrain
+            </h2>
+          </div>
+
+          <div className="mt-8 divide-y divide-black/10 border-t border-black/10">
+            {regionalConditions.map((item) => (
+              <div
+                key={item.factor}
+                className="grid grid-cols-1 gap-2 py-5 md:grid-cols-12 md:items-baseline"
+              >
+                <div className="text-base font-semibold text-[#111315] md:col-span-4">
+                  {item.factor}
+                </div>
+                <p className="body-base text-[#434850] md:col-span-8">{item.engineering}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </main>
   );

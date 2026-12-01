@@ -1,48 +1,83 @@
 "use client";
 
-import React, { Suspense } from "react";
-import dynamic from "next/dynamic";
-import styles from "./HeroSection.module.css";
+import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-
-// Dynamically import the 3D scene to prevent SSR issues and reduce initial bundle size
-const HeroScene = dynamic(() => import("../canvas/HeroScene"), { 
-  ssr: false,
-  loading: () => <div className={styles.canvasWrapper} style={{ backgroundColor: '#0a0f14' }} />
-});
+import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { siteConfig } from "@/data/site";
 
 export default function HeroSection() {
-  return (
-    <section className={styles.heroContainer}>
-      <div className={styles.canvasWrapper}>
-        <Suspense fallback={null}>
-          <HeroScene />
-        </Suspense>
-      </div>
+  const shouldReduceMotion = useReducedMotion();
 
-      <div className={styles.overlay}>
-        <motion.div 
-          className={styles.content}
-          initial={{ opacity: 0, y: 30 }}
+  return (
+    <section className="relative flex min-h-[100svh] items-center bg-[#F6F5F0] pt-20 pb-12 lg:pt-24 lg:pb-14">
+      <div className="site-wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Left Editorial Column */}
+        <motion.div
+          className="lg:col-span-5"
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.5 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className={`${styles.subtitle} mb-sm`}>Malnad Electricals</span>
-          <h1 className={`${styles.title} text-display-1`}>
-            POWERING HOMES.<br />KEEPING LIFE MOVING.
-          </h1>
-          <p className={`${styles.description} text-body-large`}>
-            Electrical, solar, motor, borewell and plumbing solutions for homes around Garthikere and Thirthahalli.
+          <p className="caption-mono mb-4 text-[#C25912]">
+            GARTHIKERE &middot; THIRTHAHALLI &middot; KARNATAKA
           </p>
-          
-          <div className={styles.ctaGroup}>
-            <Link href="/contact" className="btn btn-primary">
-              Get Service
+
+          <h1 className="heading-1 hero-heading-tone max-w-[680px]">
+            Home electrical,
+            <br />
+            solar, borewell, and
+            <br />
+            plumbing engineering.
+          </h1>
+
+          <p className="body-large mt-5 max-w-[540px] text-[#434850]">
+            A seven member technical crew wiring residences, mounting rooftop solar arrays, servicing submersible borewell pumps, and piping water manifolds across Malnad.
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link href={siteConfig.primaryAction.href} className="btn-primary">
+              <span>{siteConfig.primaryAction.label}</span>
+              <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            <Link href="#services" className="btn btn-secondary">
-              Explore Services
+            <Link href="#disciplines" className="btn-secondary">
+              Explore disciplines
             </Link>
+          </div>
+
+          <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-black/10 pt-5">
+            <div>
+              <dt className="caption-mono text-[#5D636D]">TRADES</dt>
+              <dd className="mt-1 text-lg font-semibold text-[#111315]">04 Integrated</dd>
+            </div>
+            <div>
+              <dt className="caption-mono text-[#5D636D]">FIELD CREW</dt>
+              <dd className="mt-1 text-lg font-semibold text-[#111315]">07 Specialists</dd>
+            </div>
+            <div>
+              <dt className="caption-mono text-[#5D636D]">COVERAGE</dt>
+              <dd className="mt-1 text-lg font-semibold text-[#111315]">Thirthahalli</dd>
+            </div>
+          </dl>
+        </motion.div>
+
+        {/* Right Architectural Residence Showcase */}
+        <motion.div
+          className="lg:col-span-7"
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.02 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-black/12 bg-[#111315]">
+            <Image
+              src="/images/malnad-residence.jpg"
+              alt="Contemporary Malnad residence with pitched clay tile roof, integrated solar array, laterite stonework, and exterior sconce lighting in Garthikere"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover"
+            />
           </div>
         </motion.div>
       </div>

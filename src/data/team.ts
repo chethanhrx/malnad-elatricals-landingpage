@@ -1,52 +1,70 @@
-export interface TeamMember {
+export interface CrewUnit {
   id: string;
-  name: string;
-  role: string;
-  description: string;
-  photoUrl?: string; // Optional until actual photos are provided
+  unitCode: string;
+  discipline: string;
+  headcount: string;
+  scope: string;
+  fieldStandards: string[];
 }
 
-export const teamMembers: TeamMember[] = [
+export const crewUnits: CrewUnit[] = [
   {
-    id: "member-1",
-    name: "[Team Member 1]",
-    role: "[Role 1]",
-    description: "[Short description about experience and specialization]",
+    id: "electrical-unit",
+    unitCode: "DESK 01",
+    discipline: "Electrical Wiring & Panel Crew",
+    headcount: "2 Specialists",
+    scope: "New residential conduit layout, three phase MCB and RCCB boards, chemical earthing, and Megger fault tracing.",
+    fieldStandards: ["IS compliant colour coding", "30mA wet zone RCCB verification"],
   },
   {
-    id: "member-2",
-    name: "[Team Member 2]",
-    role: "[Role 2]",
-    description: "[Short description about experience and specialization]",
+    id: "solar-unit",
+    unitCode: "DESK 02",
+    discipline: "Solar PV & Inverter Technicians",
+    headcount: "2 Specialists",
+    scope: "Pitched roof anodized racking, waterproof flashing, hybrid inverter commissioning, and DC surge earthing.",
+    fieldStandards: ["Open circuit string testing", "Grid failover commissioning"],
   },
   {
-    id: "member-3",
-    name: "[Team Member 3]",
-    role: "[Role 3]",
-    description: "[Short description about experience and specialization]",
+    id: "motor-unit",
+    unitCode: "DESK 03",
+    discipline: "Borewell & Motor Winding Bench",
+    headcount: "2 Specialists",
+    scope: "Submersible pump lifting and lowering, in house copper stator rewinding, bearing fitting, and starter calibration.",
+    fieldStandards: ["Amp draw & insulation logs", "Resin sealed underwater joints"],
   },
   {
-    id: "member-4",
-    name: "[Team Member 4]",
-    role: "[Role 4]",
-    description: "[Short description about experience and specialization]",
+    id: "plumbing-unit",
+    unitCode: "DESK 04",
+    discipline: "Hydro & Plumbing Execution",
+    headcount: "1 Lead + Support",
+    scope: "Wellhead brass valving, CPVC and HDPE water lines, pressure manifolds, and overhead tank balancing.",
+    fieldStandards: ["Hydrostatic leak holding", "Union access on every pump"],
+  },
+];
+
+export const workSteps = [
+  {
+    step: "01",
+    title: "On site technical survey",
+    description:
+      "We inspect existing wiring, roof structure, borewell depth, or water pressure in person across Garthikere and Thirthahalli before specifying materials.",
   },
   {
-    id: "member-5",
-    name: "[Team Member 5]",
-    role: "[Role 5]",
-    description: "[Short description about experience and specialization]",
+    step: "02",
+    title: "Unified system blueprint",
+    description:
+      "Electrical loads, solar inverter sizing, borewell starter ratings, and water line diameters are planned together so systems never overload each other.",
   },
   {
-    id: "member-6",
-    name: "[Team Member 6]",
-    role: "[Role 6]",
-    description: "[Short description about experience and specialization]",
+    step: "03",
+    title: "Disciplined installation",
+    description:
+      "Our seven member crew executes concealed conduits, flanged manifolds, and panel terminations cleanly using rated copper, brass, and CPVC hardware.",
   },
   {
-    id: "member-7",
-    name: "[Team Member 7]",
-    role: "[Role 7]",
-    description: "[Short description about experience and specialization]",
-  }
+    step: "04",
+    title: "Commissioning & load sign off",
+    description:
+      "Every breaker, earth pit, solar string, pump amp draw, and pipe joint is tested under operating load and documented before handover.",
+  },
 ];

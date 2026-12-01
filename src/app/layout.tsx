@@ -1,20 +1,70 @@
-import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Manrope, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import MobileStickyCTA from "@/components/layout/MobileStickyCTA";
+import { siteConfig } from "@/data/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
-export const metadata: Metadata = {
-  title: "Malnad Electricals | Engineering & Craftsmanship",
-  description:
-    "We handle the systems that keep a home powered and running. Complete house electrical wiring, solar installation, borewell motor service, and plumbing in Thirthahalli, Karnataka.",
-  keywords: "Malnad Electricals, Garthikere, Thirthahalli, Shivamogga, Karnataka, electrical services, house wiring, solar installation, motor service, borewell motor, water pump, plumbing",
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F5F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#111315" },
+  ],
 };
 
-import Navbar from "@/components/layout/Navbar";
-import MobileStickyCTA from "@/components/layout/MobileStickyCTA";
-import Footer from "@/components/layout/Footer";
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: {
+    default: `${siteConfig.brandName} | Electrical, Solar, Borewell & Plumbing in Thirthahalli`,
+    template: `%s | ${siteConfig.brandName}`,
+  },
+  description:
+    "Residential house wiring, three phase panels, rooftop solar arrays, borewell submersible motors, and pressurized plumbing across Garthikere and Thirthahalli.",
+  keywords: [
+    "Malnad Electricals",
+    "Garthikere",
+    "Thirthahalli",
+    "Shivamogga",
+    "house electrical wiring",
+    "rooftop solar installation",
+    "borewell motor service",
+    "motor rewinding",
+    "plumbing Thirthahalli",
+  ],
+  openGraph: {
+    type: "website",
+    title: `${siteConfig.brandName}: Home Infrastructure Engineering in Thirthahalli`,
+    description:
+      "Electrical panels, solar integration, submersible borewell service, and residential plumbing by a seven member technical crew in Garthikere.",
+    images: ["/images/malnad-residence.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.brandName}: Electrical, Solar, Borewell & Plumbing`,
+    description:
+      "Complete residential power and water engineering in Garthikere and Thirthahalli, Karnataka.",
+    images: ["/images/malnad-residence.jpg"],
+  },
+};
 
 export default function RootLayout({
   children,
@@ -22,10 +72,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${geistMono.variable}`}>
+      <body className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111315]">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <Navbar />
-        {children}
+        <div id="main-content" className="flex-1">
+          {children}
+        </div>
         <Footer />
         <MobileStickyCTA />
       </body>
