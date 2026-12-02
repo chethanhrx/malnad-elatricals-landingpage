@@ -3,6 +3,7 @@ export type ServiceSlug = "electrical" | "solar" | "motor-borewell" | "plumbing"
 export interface ServiceSpec {
   code: string;
   slug: ServiceSlug;
+  leadId: "manjunath" | "adarsha";
   title: string;
   shortTitle: string;
   headline: string;
@@ -24,6 +25,7 @@ export const servicesData: ServiceSpec[] = [
   {
     code: "01",
     slug: "electrical",
+    leadId: "manjunath",
     title: "Electrical Systems",
     shortTitle: "Electrical",
     headline: "House wiring, MCB panels, and load balanced circuits",
@@ -35,7 +37,7 @@ export const servicesData: ServiceSpec[] = [
     image: "/images/electrical-panel.jpg",
     imageAlt:
       "Installed residential three phase MCB distribution board with tidy copper busbars and armoured conduits on a concrete wall",
-    ctaLabel: "Book electrical inspection",
+    ctaLabel: "Contact us",
     keySpecs: [
       { label: "Distribution", value: "Single & 3 Phase MCB / RCCB" },
       { label: "Protection", value: "30mA Earth Leakage + SPD" },
@@ -77,6 +79,7 @@ export const servicesData: ServiceSpec[] = [
   {
     code: "02",
     slug: "solar",
+    leadId: "adarsha",
     title: "Solar Energy",
     shortTitle: "Solar",
     headline: "Rooftop solar arrays, hybrid inverters, and grid tie",
@@ -88,7 +91,7 @@ export const servicesData: ServiceSpec[] = [
     image: "/images/solar-malnad.jpg",
     imageAlt:
       "Monocrystalline black solar panels mounted on anodized rails over a pitched tiled roof surrounded by Malnad forest hills",
-    ctaLabel: "Book solar assessment",
+    ctaLabel: "Contact us",
     keySpecs: [
       { label: "Architecture", value: "On Grid, Hybrid & Battery" },
       { label: "Safety", value: "DC SPD, Isolator & Lightning" },
@@ -130,6 +133,7 @@ export const servicesData: ServiceSpec[] = [
   {
     code: "03",
     slug: "motor-borewell",
+    leadId: "manjunath",
     title: "Motor & Borewell",
     shortTitle: "Motor & Borewell",
     headline: "Submersible pumps, copper winding, and starter panels",
@@ -141,7 +145,7 @@ export const servicesData: ServiceSpec[] = [
     image: "/images/borewell-motor.jpg",
     imageAlt:
       "Stainless steel multistage borewell submersible pump with brass check valve, pressure gauge, and copper winding coil on a bench",
-    ctaLabel: "Book motor service",
+    ctaLabel: "Contact us",
     keySpecs: [
       { label: "Pump Types", value: "Submersible, Openwell & Monoblock" },
       { label: "Protection", value: "Dry Run & Phase Preventer" },
@@ -183,6 +187,7 @@ export const servicesData: ServiceSpec[] = [
   {
     code: "04",
     slug: "plumbing",
+    leadId: "adarsha",
     title: "Plumbing & Water Lines",
     shortTitle: "Plumbing",
     headline: "Pressurized manifolds, water lines, and pump piping",
@@ -194,7 +199,7 @@ export const servicesData: ServiceSpec[] = [
     image: "/images/plumbing-manifold.jpg",
     imageAlt:
       "Neat residential pressurized plumbing manifold with parallel CPVC lines, brass ball valves, and stainless wall clamps",
-    ctaLabel: "Book plumbing work",
+    ctaLabel: "Contact us",
     keySpecs: [
       { label: "Materials", value: "CPVC, uPVC & Heavy HDPE" },
       { label: "Valving", value: "Full Bore Brass Ball & NRV" },

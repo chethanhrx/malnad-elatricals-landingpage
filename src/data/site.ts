@@ -56,13 +56,13 @@ export const siteConfig: SiteConfig = {
   },
   teamCount: 7,
   contact: {
-    phoneDisplay: null,
-    phoneHref: null,
+    phoneDisplay: "+91 82775 05634",
+    phoneHref: "tel:+918277505634",
     whatsappHref: null,
     formEndpoint: null,
   },
   primaryAction: {
-    label: "Book site visit",
+    label: "Contact us",
     href: "/contact",
   },
   navigation: {

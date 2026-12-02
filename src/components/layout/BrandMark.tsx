@@ -24,7 +24,7 @@ export function BrandMark({ inverse = false }: { inverse?: boolean }) {
         <rect x="21" y="7" width="4" height="2.5" rx="0.75" fill="#E57B2E" />
       </svg>
       <span
-        className={`text-base font-semibold tracking-tight ${
+        className={`whitespace-nowrap text-base font-semibold tracking-tight ${
           inverse ? "text-[#F6F5F0]" : "text-[#111315]"
         }`}
       >

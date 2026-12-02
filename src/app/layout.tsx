@@ -25,10 +25,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F5F0" },
-    { media: "(prefers-color-scheme: dark)", color: "#111315" },
-  ],
+  colorScheme: "light",
+  themeColor: "#F6F5F0",
 };
 
 export const metadata: Metadata = {
@@ -73,7 +71,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${manrope.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111315]">
+      <body className="min-h-dvh flex flex-col bg-[#F6F5F0] text-[#111315]">
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

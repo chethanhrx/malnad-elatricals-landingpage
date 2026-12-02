@@ -1,3 +1,93 @@
+export interface LeadPhone {
+  display: string;
+  formatted: string;
+  href: string;
+}
+
+export interface LeadSpecialist {
+  id: "manjunath" | "adarsha";
+  code: string;
+  name: string;
+  initials: string;
+  role: string;
+  expertiseSummary: string;
+  disciplines: string[];
+  accent: "copper" | "hydro";
+  imageCandidates: string[];
+  preferredImagePath: string;
+  phones: LeadPhone[];
+}
+
+export const leadSpecialists: LeadSpecialist[] = [
+  {
+    id: "manjunath",
+    code: "LEAD 01",
+    name: "Manjunath H R",
+    initials: "MH",
+    role: "Electrical Wiring & Borewell Motor Specialist",
+    expertiseSummary:
+      "Complete residential house wiring, three phase MCB and RCCB panels, submersible pump lowering and lifting, and copper stator motor rewinding.",
+    disciplines: ["Electrical Wiring", "Motor & Borewell"],
+    accent: "copper",
+    imageCandidates: [
+      "manjunath.jpg",
+      "manjunath.jpeg",
+      "manjunath.png",
+      "manjunath.webp",
+      "manjunath-hr.jpg",
+      "manjunath-hr.jpeg",
+      "manjunath-hr.png",
+      "manjunath-hr.webp",
+    ],
+    preferredImagePath: "/images/manjunath.jpg",
+    phones: [
+      {
+        display: "8277505634",
+        formatted: "+91 82775 05634",
+        href: "tel:+918277505634",
+      },
+      {
+        display: "8431895643",
+        formatted: "+91 84318 95643",
+        href: "tel:+918431895643",
+      },
+    ],
+  },
+  {
+    id: "adarsha",
+    code: "LEAD 02",
+    name: "Adarsha H R",
+    initials: "AH",
+    role: "Solar Energy & Plumbing Specialist",
+    expertiseSummary:
+      "Monocrystalline rooftop solar arrays, hybrid inverter integration, lightning surge earthing, pressurized CPVC manifolds, and home water lines.",
+    disciplines: ["Solar Energy", "Plumbing & Water Lines"],
+    accent: "hydro",
+    imageCandidates: [
+      "adarsha.jpg",
+      "adarsha.jpeg",
+      "adarsha.png",
+      "adarsha.webp",
+      "adarsh.jpg",
+      "adarsh.jpeg",
+      "adarsh.png",
+      "adarsh.webp",
+      "adarsha-hr.jpg",
+      "adarsha-hr.jpeg",
+      "adarsha-hr.png",
+      "adarsha-hr.webp",
+    ],
+    preferredImagePath: "/images/adarsha.jpg",
+    phones: [
+      {
+        display: "9731992106",
+        formatted: "+91 97319 92106",
+        href: "tel:+919731992106",
+      },
+    ],
+  },
+];
+
 export interface CrewUnit {
   id: string;
   unitCode: string;

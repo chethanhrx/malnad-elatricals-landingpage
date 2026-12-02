@@ -28,8 +28,8 @@ const commissioningLedger = [
 
 export default function EngineeringStandardsBand() {
   return (
-    <section className="studio-blueprint-grid bg-[#111315] py-20 text-[#F6F5F0] lg:py-28">
-      <div className="site-wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+    <section className="studio-blueprint-grid bg-[#111315] py-14 text-[#F6F5F0] sm:py-20 lg:py-28">
+      <div className="site-wrap grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
         <div className="lg:col-span-5">
           <p className="caption-mono mb-3 text-[#E57B2E]">FIELD STANDARDS</p>
           <h2 className="heading-2 text-[#F6F5F0]">
@@ -39,7 +39,7 @@ export default function EngineeringStandardsBand() {
             Rural power fluctuations and heavy seasonal rain punish shortcuts. Our crew documents every circuit, motor relay, and pressurized water line using calibrated test meters prior to completion.
           </p>
 
-          <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-white/12 bg-[#181B1F]">
+          <div className="relative mt-7 aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-white/12 bg-[#181B1F] sm:mt-8">
             <Image
               src="/images/craftsmanship-tools.jpg"
               alt="Electrical schematic blueprint, clamp multimeter, copper lugs, and brass fittings on an engineering bench"
@@ -51,20 +51,20 @@ export default function EngineeringStandardsBand() {
         </div>
 
         <div className="lg:col-span-7 lg:pl-6">
-          <div className="rounded-[14px] border border-white/12 bg-[#181B1F] p-6 sm:p-8">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+          <div className="rounded-[14px] border border-white/12 bg-[#181B1F] p-5 sm:p-8">
+            <div className="flex flex-col gap-1.5 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="title-2 text-[#F6F5F0]">Commissioning checklist</h3>
-              <span className="caption-mono text-[#8A909B]">4 DISCIPLINE PROTOCOL</span>
+              <span className="caption-mono text-[#9BA1AC]">4 DISCIPLINE PROTOCOL</span>
             </div>
 
             <div className="divide-y divide-white/10">
               {commissioningLedger.map((row) => (
                 <div
                   key={row.code}
-                  className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                  className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:py-5"
                 >
                   <div className="flex items-center gap-3 sm:col-span-4">
-                    <span className="caption-mono text-[#E57B2E]">{row.code}</span>
+                    <span className="caption-mono shrink-0 text-[#E57B2E]">{row.code}</span>
                     <span className="text-sm font-semibold text-[#F6F5F0]">
                       {row.system}
                     </span>
@@ -74,13 +74,13 @@ export default function EngineeringStandardsBand() {
               ))}
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-              <span className="text-sm text-[#8A909B]">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <span className="text-sm text-[#9BA1AC]">
                 Executed by our seven member team in Garthikere
               </span>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E57B2E] transition-colors hover:text-[#f59c57]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#E57B2E] transition-colors hover:text-[#f59c57] active:text-[#f59c57]"
               >
                 <span>Meet the engineering crew</span>
                 <ArrowRight size={15} aria-hidden="true" />

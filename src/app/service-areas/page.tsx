@@ -30,9 +30,9 @@ const regionalConditions = [
 
 export default function ServiceAreasPage() {
   return (
-    <main className="bg-[#F6F5F0] pt-24 pb-20 lg:pt-32 lg:pb-28">
+    <main className="bg-[#F6F5F0] pt-[calc(5rem+env(safe-area-inset-top,0px))] pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-28">
       <div className="site-wrap">
-        <div className="max-w-3xl pb-12">
+        <div className="max-w-3xl pb-8 sm:pb-12">
           <p className="caption-mono mb-3 text-[#C25912]">DISPATCH TERRITORY</p>
           <h1 className="heading-1 text-[#111315]">
             Serving Garthikere, Thirthahalli, and neighbouring Malnad estates.
@@ -43,16 +43,16 @@ export default function ServiceAreasPage() {
         </div>
 
         {/* Service Town Cards */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
           {siteConfig.serviceTowns.map((town, index) => (
             <div
               key={town.name}
-              className="flex flex-col justify-between rounded-[14px] border border-black/10 bg-white p-6 sm:p-8"
+              className="flex flex-col justify-between rounded-[14px] border border-black/10 bg-white p-5 sm:p-8"
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#C25912]">
-                    <MapPin size={14} aria-hidden="true" />
+                    <MapPin size={14} aria-hidden="true" className="shrink-0" />
                     <span>{town.zone.toUpperCase()}</span>
                   </span>
                   <span className="caption-mono text-[#5D636D]">
@@ -63,12 +63,12 @@ export default function ServiceAreasPage() {
                 <p className="body-base mt-2 text-[#434850]">{town.focus}</p>
               </div>
 
-              <div className="mt-6 border-t border-black/8 pt-4">
+              <div className="mt-5 border-t border-black/8 pt-3 sm:mt-6 sm:pt-4">
                 <Link
                   href={`/contact?area=${encodeURIComponent(town.name)}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111315] hover:text-[#C25912]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#111315] hover:text-[#C25912] active:text-[#C25912]"
                 >
-                  <span>Schedule visit in {town.name}</span>
+                  <span>Contact us for {town.name}</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
@@ -77,7 +77,7 @@ export default function ServiceAreasPage() {
         </div>
 
         {/* Local Climate Engineering Table */}
-        <div className="mt-16 rounded-[14px] border border-black/12 bg-[#ECEAE3] p-6 sm:p-10">
+        <div className="mt-12 rounded-[14px] border border-black/12 bg-[#ECEAE3] p-5 sm:mt-16 sm:p-10">
           <div className="max-w-2xl">
             <p className="caption-mono mb-2 text-[#5D636D]">MALNAD FIELD REALITIES</p>
             <h2 className="heading-3 text-[#111315]">
@@ -85,11 +85,11 @@ export default function ServiceAreasPage() {
             </h2>
           </div>
 
-          <div className="mt-8 divide-y divide-black/10 border-t border-black/10">
+          <div className="mt-6 divide-y divide-black/10 border-t border-black/10 sm:mt-8">
             {regionalConditions.map((item) => (
               <div
                 key={item.factor}
-                className="grid grid-cols-1 gap-2 py-5 md:grid-cols-12 md:items-baseline"
+                className="grid grid-cols-1 gap-1.5 py-4 sm:gap-2 sm:py-5 md:grid-cols-12 md:items-baseline"
               >
                 <div className="text-base font-semibold text-[#111315] md:col-span-4">
                   {item.factor}

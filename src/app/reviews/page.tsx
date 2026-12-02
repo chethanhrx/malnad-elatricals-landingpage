@@ -38,9 +38,9 @@ const signOffStandards = [
 
 export default function ReviewsPage() {
   return (
-    <main className="bg-[#F6F5F0] pt-24 pb-20 lg:pt-32 lg:pb-28">
+    <main className="bg-[#F6F5F0] pt-[calc(5rem+env(safe-area-inset-top,0px))] pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-28">
       <div className="site-wrap">
-        <div className="max-w-3xl pb-12">
+        <div className="max-w-3xl pb-8 sm:pb-12">
           <p className="caption-mono mb-3 text-[#C25912]">QUALITY &amp; ACCOUNTABILITY</p>
           <h1 className="heading-1 text-[#111315]">
             Verified testing before we publish claims.
@@ -51,15 +51,15 @@ export default function ReviewsPage() {
         </div>
 
         {/* 4-Point Physical Sign-Off Standards */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
           {signOffStandards.map((item) => (
             <div
               key={item.code}
-              className="rounded-[14px] border border-black/10 bg-white p-6 sm:p-8"
+              className="rounded-[14px] border border-black/10 bg-white p-5 sm:p-8"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="caption-mono text-[#C25912]">{item.code}</span>
-                <CheckCircle2 size={18} className="text-[#1F6E43]" aria-hidden="true" />
+                <CheckCircle2 size={18} className="shrink-0 text-[#1F6E43]" aria-hidden="true" />
               </div>
               <h2 className="heading-5 mt-3 text-[#111315]">{item.title}</h2>
               <p className="body-small mt-2 text-[#434850]">{item.detail}</p>
@@ -68,7 +68,7 @@ export default function ReviewsPage() {
         </div>
 
         {/* Direct Feedback & Reference Invitation */}
-        <div className="mt-12 flex flex-col justify-between gap-6 rounded-[14px] border border-black/12 bg-[#ECEAE3] p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="mt-10 flex flex-col justify-between gap-5 rounded-[14px] border border-black/12 bg-[#ECEAE3] p-5 sm:mt-12 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
           <div className="max-w-2xl">
             <h2 className="heading-4 text-[#111315]">
               Worked with our Garthikere crew recently?
@@ -77,7 +77,7 @@ export default function ReviewsPage() {
               Share verified feedback on a completed installation or ask to speak with nearby Thirthahalli homeowners prior to starting your build.
             </p>
           </div>
-          <Link href="/contact" className="btn-primary shrink-0">
+          <Link href="/contact" className="btn-primary w-full shrink-0 sm:w-auto">
             <span>Contact our team</span>
             <ArrowRight size={17} aria-hidden="true" />
           </Link>

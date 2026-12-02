@@ -6,10 +6,10 @@ import { servicesData } from "@/data/services";
 
 export default function DisciplinesSection() {
   return (
-    <section id="disciplines" className="bg-[#ECEAE3] py-20 lg:py-28">
+    <section id="disciplines" className="scroll-mt-16 bg-[#ECEAE3] py-14 sm:py-20 lg:scroll-mt-20 lg:py-28">
       <div className="site-wrap">
         {/* Asymmetric Editorial Head */}
-        <div className="grid grid-cols-1 gap-6 border-b border-black/10 pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-5 border-b border-black/10 pb-8 sm:gap-6 sm:pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="caption-mono mb-3 text-[#C25912]">CORE DISCIPLINES</p>
             <h2 className="heading-2 text-[#111315]">
@@ -24,12 +24,12 @@ export default function DisciplinesSection() {
         </div>
 
         {/* 2x2 Architectural Discipline Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2">
           {servicesData.map((service) => (
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="interactive-card group flex flex-col justify-between rounded-[14px] border border-black/10 bg-white p-3"
+              className="interactive-card group flex flex-col justify-between rounded-[14px] border border-black/10 bg-white p-2.5 sm:p-3"
             >
               <div>
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#111315]">
@@ -42,7 +42,7 @@ export default function DisciplinesSection() {
                   />
                 </div>
 
-                <div className="px-3 pt-5 pb-3">
+                <div className="px-2.5 pt-4 pb-2.5 sm:px-3 sm:pt-5 sm:pb-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="caption-mono text-[#5D636D]">
                       DISCIPLINE {service.code}
@@ -59,11 +59,11 @@ export default function DisciplinesSection() {
                 </div>
               </div>
 
-              <div className="mt-2 flex items-center justify-between border-t border-black/8 px-3 pt-3.5 pb-2">
-                <span className="font-mono text-xs text-[#5D636D]">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-black/8 px-2.5 pt-3.5 pb-2 sm:px-3">
+                <span className="min-w-0 font-mono text-xs text-[#5D636D]">
                   {service.keySpecs[0].value}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111315] transition-colors group-hover:text-[#C25912]">
+                <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[#111315] transition-colors group-hover:text-[#C25912]">
                   <span>View details</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </span>

@@ -40,10 +40,15 @@ export default function TaglineRevealSection() {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const start = vh * 0.84;
-      const end = vh * 0.28;
+      if (rect.bottom <= vh * 0.72) {
+        setProgress(1);
+        return;
+      }
+      const start = vh * 0.85;
+      const end = vh * 0.35;
       const raw = (start - rect.top) / (start - end);
-      setProgress(Math.max(0, Math.min(1, raw)));
+      const clamped = Math.max(0, Math.min(1, raw));
+      setProgress((prev) => Math.max(prev, clamped));
     };
 
     const scheduleUpdate = () => {
@@ -64,25 +69,26 @@ export default function TaglineRevealSection() {
   }, [reducedMotion]);
 
   return (
-    <section className="bg-[#F6F5F0] py-24 lg:py-32">
+    <section className="bg-[#F6F5F0] py-16 sm:py-24 lg:py-32">
       <div ref={containerRef} className="site-wrap">
         <div className="max-w-[780px]">
-          <p className="caption-mono mb-5 text-[#5D636D]">BUILT FOR MALNAD CONDITIONS</p>
-          <p className="heading-3 leading-[1.22] tracking-[-0.025em]">
+          <p className="caption-mono mb-4 text-[#5D636D] sm:mb-5">BUILT FOR MALNAD CONDITIONS</p>
+          <p className="heading-3 leading-[1.3] tracking-[-0.02em] lg:leading-[1.2]">
             {words.map((word, idx) => {
               const threshold = idx / words.length;
               const isLit = reducedMotion || progress >= threshold;
               return (
-                <span
-                  key={`${word}-${idx}`}
-                  className="inline-block transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    color: isLit ? "#111315" : "rgba(17, 19, 21, 0.25)",
-                    marginRight: "0.28em",
-                  }}
-                >
-                  {word}
-                </span>
+                <React.Fragment key={`${word}-${idx}`}>
+                  <span
+                    className="transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      color: isLit ? "#111315" : "rgba(17, 19, 21, 0.34)",
+                    }}
+                  >
+                    {word}
+                  </span>
+                  {idx < words.length - 1 ? " " : ""}
+                </React.Fragment>
               );
             })}
           </p>
